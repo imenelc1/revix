@@ -384,9 +384,9 @@ async function generate(type: 'flashcards' | 'quiz') {
       generatedQuiz.value = res.data
       generatedFlashcards.value = []
     }
-  } catch (err) {
+  }  catch (err: any) {
     console.error(err)
-    toast.error(t('common.unexpectedError'))
+    toast.error(err.response?.data?.error || t('common.unexpectedError'))
   } finally {
     generating.value = null
   }

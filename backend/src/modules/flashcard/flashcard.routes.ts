@@ -3,12 +3,13 @@ import multer from 'multer'
 import { flashcardController } from './flashcard.controller'
 import { authMiddleware } from '../../middlewares/auth.middleware'
 import { flashcardRateLimiter } from '../../middlewares/rateLimit.middleware'
+import { MAX_PDF_SIZE_BYTES } from '../../utils/upload'
 const upload = multer({
   dest: '/tmp',
   fileFilter: (req, file, cb) => {
     cb(null, file.mimetype === 'application/pdf')
   },
-  limits: { fileSize: 10 * 1024 * 1024 }
+    limits: { fileSize: MAX_PDF_SIZE_BYTES }
 })
 
 export const flashcardRoutes = Router()

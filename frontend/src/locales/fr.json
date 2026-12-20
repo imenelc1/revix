@@ -207,6 +207,8 @@
     "generate": "Générer mon planning",
     "generating": "Génération en cours...",
     "regenerate": "Regénérer",
+    "noChaptersHint": "Vos modules n'ont encore aucun chapitre. Ajoutez des chapitres (ou importez-les depuis un PDF) avant de générer votre planning.",
+    "goToSubjects": "Ajouter des chapitres",
     "availableDays": "Jours disponibles",
     "hoursPerDay": "Heures par jour",
     "startHour": "Heure de début",

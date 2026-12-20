@@ -58,12 +58,24 @@
             </div>
           </div>
 
+          <!-- Aucun chapitre : on explique pourquoi la génération est impossible -->
+          <div
+            v-if="subjectsLoaded && !hasChapters"
+            class="mt-5 rounded-xl border border-warm/30 bg-warm/10 p-4 text-sm text-gray-700 dark:text-gray-200"
+          >
+            <p>{{ t('planning.noChaptersHint') }}</p>
+            <RouterLink to="/subjects" class="inline-block mt-2 font-semibold text-primary hover:underline">
+              {{ t('planning.goToSubjects') }} →
+            </RouterLink>
+          </div>
+
           <!-- Generate button -->
           <div class="mt-5 flex flex-col sm:flex-row gap-3">
             <AppButton
               variant="primary"
               size="md"
               :loading="planningStore.loading"
+              :disabled="subjectsLoaded && !hasChapters"
               @click="generatePlanning"
               class="group"
             >
@@ -270,6 +282,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import {
   Sparkles, RefreshCw, Calendar, CalendarDays,
   ChevronLeft, ChevronRight, Check, X, Coffee, Pencil, Trash2
@@ -300,7 +313,11 @@ const weekDays = computed(() => [
   t('planning.thursday'), t('planning.friday'), t('planning.saturday'), t('planning.sunday')
 ])
 const subjectsStore = useSubjectsStore()
-
+// Le backend refuse de générer si aucun module n'a de chapitre (planning.noChaptersFound)
+const subjectsLoaded = ref(false)
+const hasChapters = computed(() =>
+  subjectsStore.subjects.some(s => (s.chapters?.length ?? 0) > 0)
+)
 const showSessionModal = ref(false)
 const editingSession = ref<Session | null>(null)
 
@@ -455,6 +472,7 @@ async function doReschedule() {
 // ── Init ───────────────────────────────────────────────────────────────────────
 onMounted(async () => {
   await subjectsStore.fetchAll()
+  subjectsLoaded.value = !subjectsStore.error
   await planningStore.fetch()
   if (planningStore.planning) {
     await loadWeek()

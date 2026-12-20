@@ -4,6 +4,7 @@ import path from 'path'
 import { pdfController } from './pdf.controller'
 import { authMiddleware } from '../../middlewares/auth.middleware'
 import { pdfRateLimiter } from '../../middlewares/rateLimit.middleware'
+import { MAX_PDF_SIZE_BYTES } from '../../utils/upload'
 // Config multer — stockage local temporaire
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -24,7 +25,7 @@ const upload = multer({
       cb(new Error('pdf.onlyPdfAccepted'))
     }
   },
-  limits: { fileSize: 10 * 1024 * 1024 }
+  limits: { fileSize: MAX_PDF_SIZE_BYTES }
 })
 
 export const pdfRoutes = Router()

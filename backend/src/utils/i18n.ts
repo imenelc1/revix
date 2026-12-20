@@ -58,6 +58,7 @@ const messages: Messages = {
   'pdf.chaptersDetectedMessage': { fr: 'Nous avons détecté {count} chapitres — vous pouvez modifier avant de confirmer', en: 'We detected {count} chapters — you can edit them before confirming' },
   'pdf.chaptersImportedMessage': { fr: '{count} chapitres importés avec succès', en: '{count} chapters imported successfully' },
   'pdf.rateLimitExceeded': { fr: "Limite d'analyse IA atteinte pour aujourd'hui. Réessayez dans quelques heures.", en: 'Daily AI analysis limit reached. Please try again in a few hours.' },
+  'pdf.fileTooLarge': { fr: 'Fichier trop volumineux (max {max} Mo)', en: 'File too large (max {max} MB)' },
 
   // ── Planning ──────────────────────────────────────────────────────────────
   'planning.availableDaysAndHoursRequired': { fr: 'availableDays et hoursPerDay sont requis', en: 'availableDays and hoursPerDay are required' },
@@ -72,6 +73,7 @@ const messages: Messages = {
   'planning.noMissedToReschedule': { fr: 'Aucune session ratée à rattraper', en: 'No missed session to reschedule' },
   'planning.sessionFieldsRequired': { fr: 'date, startTime et durationMinutes sont requis', en: 'date, startTime and durationMinutes are required' },
   'planning.sessionTitleRequired': { fr: 'Choisissez un chapitre existant ou entrez un titre', en: 'Choose an existing chapter or enter a title' },
+  'planning.notFound': { fr: 'Aucun planning trouvé', en: 'No schedule found' },
 
   // ── Générique ─────────────────────────────────────────────────────────────
   'common.unexpectedError': { fr: 'Une erreur est survenue', en: 'An error occurred' },
