@@ -1,0 +1,11 @@
+# frontend/netlify.toml
+[[redirects]]
+  from = "/api/*"
+  to = "https://revix-qrtf.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
